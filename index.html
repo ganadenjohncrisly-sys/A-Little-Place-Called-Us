@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1428">
+  <title>Happy First Monthsary 💜💚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #c9a0ff;
+      --purple-deep: #9b6dd6;
+      --purple-glow: rgba(185, 140, 255, 0.35);
+      --green: #a8e6a3;
+      --green-deep: #6fcf6a;
+      --green-glow: rgba(120, 200, 120, 0.3);
+      --ink: #f8f0ff;
+      --muted: #c9b8d9;
+      --night: #120e1c;
+      --panel: #1c1629;
+      --card: rgba(255, 255, 255, 0.045);
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 10%, #3a2458 0%, transparent 50%),
+        radial-gradient(ellipse 70% 45% at 90% 30%, #1a3d2a 0%, transparent 45%),
+        radial-gradient(ellipse 60% 40% at 50% 90%, #2a1a45 0%, transparent 50%),
+        var(--night);
+      color: var(--ink);
+      font-family: 'Outfit', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Grain overlay */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    }
+
+    /* Floating particles */
+    #particles {
+      position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5;
+    }
+    .particle {
+      position: absolute;
+      top: -10vh;
+      opacity: 0.75;
+      animation: floatDown linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+      will-change: transform;
+    }
+    @keyframes floatDown {
+      0%   { transform: translate3d(0, -10vh, 0) rotate(0deg) scale(1); }
+      25%  { transform: translate3d(30px, 25vh, 0) rotate(90deg) scale(1.1); }
+      50%  { transform: translate3d(-20px, 55vh, 0) rotate(180deg) scale(0.95); }
+      75%  { transform: translate3d(40px, 80vh, 0) rotate(270deg) scale(1.05); }
+      100% { transform: translate3d(-10px, 110vh, 0) rotate(360deg) scale(1); }
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      position: relative;
+      text-align: center;
+      z-index: 10;
+    }
+    .cover-card {
+      max-width: 540px;
+      width: 100%;
+      padding: clamp(36px, 8vw, 64px) 28px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .cover-card::before {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: var(--purple-glow);
+      filter: blur(60px);
+      top: -140px; left: -100px;
+      pointer-events: none;
+    }
+    .cover-card::after {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: var(--green-glow);
+      filter: blur(55px);
+      bottom: -110px; right: -80px;
+      pointer-events: none;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #d4c0e8;
+      font-size: 0.68rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .cover h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.6rem, 9vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 12px 0 10px;
+    }
+    .cover h1 em {
+      font-style: italic;
+      color: var(--green);
+      font-weight: 500;
+    }
+    .cover .sub {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 360px;
+      margin: 0 auto 32px;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--purple-deep), #7b5bb8 40%, #5a9e5a 100%);
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(155, 109, 214, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .enter-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(155, 109, 214, 0.55);
+    }
+    .enter-btn:active { transform: scale(0.98); }
+    .hint {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: #a894b8;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    #content {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    #content.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .section {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 70px 22px 30px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .tag.green { color: var(--green); }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Letter section */
+    .letter-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(28px, 6vw, 48px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--purple-glow);
+      filter: blur(50px);
+      top: -80px; right: -60px;
+      pointer-events: none;
+    }
+    .letter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 28px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .letter-body {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #e8dff0;
+      font-weight: 300;
+      white-space: pre-line;
+    }
+    .letter-body strong {
+      color: var(--purple);
+      font-weight: 500;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      justify-items: center;
+    }
+    .polaroid {
+      background: linear-gradient(160deg, #2a2238, #1e1830);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 12px 18px;
+      width: 100%;
+      max-width: 280px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      position: relative;
+    }
+    .polaroid:hover {
+      transform: translateY(-10px) rotate(1deg);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.5);
+    }
+    .polaroid:nth-child(even):hover {
+      transform: translateY(-10px) rotate(-1.5deg);
+    }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #1a1428;
+    }
+    .polaroid .caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .polaroid.her {
+      box-shadow: 0 15px 40px rgba(155, 109, 214, 0.15);
+    }
+    .polaroid.him {
+      box-shadow: 0 15px 40px rgba(100, 180, 100, 0.12);
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px 0 10px;
+      color: var(--muted);
+      font-size: 1.3rem;
+    }
+    .divider span {
+      opacity: 0.6;
+    }
+
+    /* Music */
+    .music-section {
+      text-align: center;
+    }
+    .music-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 24px 28px;
+      max-width: 480px;
+      margin: 0 auto;
+      backdrop-filter: blur(12px);
+    }
+    .disc {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-deep), var(--green-deep));
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.06), 0 10px 30px rgba(0,0,0,0.35);
+      animation: spin 8s linear infinite;
+      animation-play-state: paused;
+    }
+    .disc.playing { animation-play-state: running; }
+    .disc::after {
+      content: '';
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--night);
+      position: absolute;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .music-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .music-card .artist {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+    .player-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0a14;
+      aspect-ratio: 16/9;
+      max-height: 240px;
+    }
+    .player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .music-note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #9a88ab;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 60px 20px 80px;
+      color: var(--muted);
+    }
+    .footer .heart {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .footer p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .footer .small {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      margin-top: 8px;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 560px) {
+      .gallery { gap: 22px; }
+      .polaroid { max-width: 100%; }
+      .section { padding: 50px 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div id="particles"></div>
+
+  <!-- COVER -->
+  <section class="cover" id="cover">
+    <div class="cover-card">
+      <div class="eyebrow">a little place for two</div>
+      <h1>Happy First<br><em>Monthsary</em></h1>
+      <p class="sub">Purple for one heart, green for another.<br>One little world made of us.</p>
+      <button class="enter-btn" id="enter">
+        Enter our little world ♡
+      </button>
+      <p class="hint">tap to open · music begins after you enter</p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main id="content">
+
+    <!-- LOVE LETTER -->
+    <section class="section">
+      <div class="section-head reveal">
+        <div class="tag">for you · 💜</div>
+        <h2>A letter from my heart</h2>
+      </div>
+      <div class="letter-card reveal">
+        <div class="letter-title">Happy first monthsary baby ko 💜</div>
+        <div class="letter-body">I know naman na hindi palaging magiging perfect ang relationship natin at may mga times talaga na magkakaroon tayo ng misunderstanding at mga tampuhan, pero sana kahit ganon, <strong>piliin natin ayusin</strong> hmm?
+
+Piliin nating intindihin palagi ang isa't-isa at ayusin kung ano man ang magiging problema baby hmm?
+
+I'm really thankful talaga na ikaw yung naging gf ko. Thank you po sa lahat. Thank you po dahil pinili mo pa rin magstay that time yung madami tayong problema.
+
+I hope this is just the beginning of many more months and years together. I hope marami pa tayong memories na mabubuo baby.
+
+<strong>I love you so much po.</strong>
+Thank you for being mine 💜</div>
+      </div>
+    </section>
+
+    <div class="divider reveal">
+      <span>✿</span><span>✧</span><span>♡</span><span>✧</span><span>✿</span>
+    </div>
+
+    <!-- HER PHOTOS -->
+    <section class="section">
+      <div class="section-head reveal">
+        <div class="tag">the purple side · 💜</div>
+        <h2>Her little moments</h2>
+        <p>Snapshots of the girl who steals my heart every single day.</p>
+      </div>
+      <div class="gallery">
+        <figure class="polaroid her reveal">
+          <img src="assets/1000040145.jpg" alt="Her smiling" loading="lazy">
+          <figcaption class="caption">that smile I live for</figcaption>
+        </figure>
+        <figure class="polaroid her reveal">
+          <img src="assets/1000040141.jpg" alt="Her close-up" loading="lazy">
+          <figcaption class="caption">a face to remember</figcaption>
+        </figure>
+        <figure class="polaroid her reveal">
+          <img src="assets/1000040144.jpg" alt="Her resting chin" loading="lazy">
+          <figcaption class="caption">soft little moment</figcaption>
+        </figure>
+        <figure class="polaroid her reveal">
+          <img src="assets/1000040121.jpg" alt="Her selfie" loading="lazy">
+          <figcaption class="caption">just being you</figcaption>
+        </figure>
+        <figure class="polaroid her reveal">
+          <img src="assets/1000040137.jpg" alt="Her with lanyard" loading="lazy">
+          <figcaption class="caption">my favorite view</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="divider reveal">
+      <span>💜</span><span>✦</span><span>💚</span>
+    </div>
+
+    <!-- HIS PHOTOS -->
+    <section class="section">
+      <div class="section-head reveal">
+        <div class="tag green">the green side · 💚</div>
+        <h2>His little moments</h2>
+        <p>A few frames from the other side of the story.</p>
+      </div>
+      <div class="gallery">
+        <figure class="polaroid him reveal">
+          <img src="assets/1000040138.jpg" alt="Him outdoor" loading="lazy">
+          <figcaption class="caption">somewhere under the sky</figcaption>
+        </figure>
+        <figure class="polaroid him reveal">
+          <img src="assets/1000040140.jpg" alt="Him greenhouse" loading="lazy">
+          <figcaption class="caption">quiet places with you in mind</figcaption>
+        </figure>
+        <figure class="polaroid him reveal">
+          <img src="assets/1000040142.jpg" alt="Him alley" loading="lazy">
+          <figcaption class="caption">city lights & soft steps</figcaption>
+        </figure>
+        <figure class="polaroid him reveal">
+          <img src="assets/1000040139.jpg" alt="Him gym" loading="lazy">
+          <figcaption class="caption">working on becoming better</figcaption>
+        </figure>
+        <figure class="polaroid him reveal">
+          <img src="assets/1000040146.jpg" alt="Him gym 2" loading="lazy">
+          <figcaption class="caption">still my favorite view</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="divider reveal">
+      <span>✿</span><span>✧</span><span>♡</span><span>✧</span><span>✿</span>
+    </div>
+
+    <!-- MUSIC -->
+    <section class="section music-section">
+      <div class="section-head reveal">
+        <div class="tag">press play ♡</div>
+        <h2>Our little theme song</h2>
+        <p>For all the moments when words aren't quite enough.</p>
+      </div>
+      <div class="music-card reveal">
+        <div class="disc" id="disc"></div>
+        <h3>About You</h3>
+        <p class="artist">The 1975 · our song</p>
+        <div class="player-wrap" id="playerWrap">
+          <div style="height:100%;display:grid;place-items:center;color:#c9b8d9;font-size:0.9rem;padding:20px;text-align:center;">
+            Your song will appear here ♡
+          </div>
+        </div>
+        <p class="music-note">If playback doesn't start, tap play in the player. Song streams from YouTube.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer reveal">
+      <div class="heart">♡</div>
+      <p>Two colors. One story.<br>A little world of our own.</p>
+      <p class="small">made with purple, green & a whole lot of love · happy first monthsary</p>
+    </footer>
+  </main>
+
+  <script>
+    // Floating particles
+    const particles = document.getElementById('particles');
+    const symbols = ['✿', '✧', '❀', '♡', '✦', '💜', '💚', '⋆'];
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      p.textContent = symbols[i % symbols.length];
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.fontSize = (11 + Math.random() * 16) + 'px';
+      p.style.animationDuration = (14 + Math.random() * 18) + 's';
+      p.style.animationDelay = (-Math.random() * 20) + 's';
+      p.style.color = i % 2 === 0 ? '#c9a0ff' : '#a8e6a3';
+      particles.appendChild(p);
+    }
+
+    // Enter button
+    const enter = document.getElementById('enter');
+    enter.addEventListener('click', () => {
+      document.getElementById('cover').style.display = 'none';
+      const main = document.getElementById('content');
+      main.classList.add('show');
+
+      // Start music
+      const id = 'tGv7CUutzqU'; // The 1975 - About You
+      document.getElementById('playerWrap').innerHTML =
+        `<iframe title="The 1975 - About You"
+          src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${id}"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>`;
+
+      document.getElementById('disc').classList.add('playing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Trigger reveal after a short delay
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 90);
+        });
+      }, 200);
+    });
+
+    // Intersection Observer for reveal on scroll (backup)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
